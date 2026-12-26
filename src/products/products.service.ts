@@ -19,4 +19,12 @@ export class ProductsService {
     async findAll(): Promise<Product[]> {
   return this.productModel.find().exec();
 }
+async remove(id: string) {
+    const deletedProduct = await this.productModel.findByIdAndDelete(id).exec();
+
+    return {
+      message: 'Product deleted successfully',
+      deletedProduct,
+    };
+  }
 }  

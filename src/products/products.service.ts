@@ -16,4 +16,7 @@ export class ProductsService {
     async findOne(id: string): Promise<Product | null> {
       return this.productModel.findById(id).exec();
     }
+    async findAll(): Promise<Product[]> {
+  return this.productModel.find().exec();
+}
 }  

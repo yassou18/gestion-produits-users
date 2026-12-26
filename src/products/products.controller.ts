@@ -13,6 +13,10 @@ create(@Body() body: Product) {
 findOne(@Param('id') id: string) {
   return this.productsService.findOne(id);
 }
+@Get()
+findAll() {
+  return this.productsService.findAll();
+}
 
 
 

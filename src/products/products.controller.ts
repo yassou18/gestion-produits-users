@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { Product } from './products.schema';
 
@@ -21,6 +21,10 @@ findAll() {
   async remove(@Param('id') id: string) {
     return await this.productsService.remove(id);
   }
+@Put(':id')
+update(@Param('id') id: string, @Body() data: Product) {
+  return this.productsService.update(id, data);
+}
 
 
 

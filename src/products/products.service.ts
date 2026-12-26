@@ -27,4 +27,21 @@ async remove(id: string) {
       deletedProduct,
     };
   }
+  async update(id: string, data: Partial<Product>) {
+  const updatedProduct = await this.productModel
+    .findByIdAndUpdate(id, data, {
+      returnDocument: 'after', // renvoie le produit après modification
+      runValidators: true,     // applique les règles du schéma
+    })
+    .exec();
+
+  
+
+  return {
+     message: 'Product updated successfully',
+    updatedProduct,
+    
+
+  };
+}
 }  

@@ -13,4 +13,7 @@ export class ProductsService {
     create(data: Product){
         return this.productModel.create(data);
     }
+    async findOne(id: string): Promise<Product | null> {
+      return this.productModel.findById(id).exec();
+    }
 }  

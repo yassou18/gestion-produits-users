@@ -9,6 +9,12 @@ import { Product } from './products.schema';
 create(@Body() body: Product) {
     return this.productsService.create(body);
 }
+  @Get(':id')
+findOne(@Param('id') id: string) {
+  return this.productsService.findOne(id);
+}
+
+
 
 }
 

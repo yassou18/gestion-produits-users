@@ -13,16 +13,18 @@ export class UsersService {
       create(data: User){
           return this.userModel.create(data);
       }
+  async findOne(id: string): Promise<User | null> {
+  return this.userModel.findById(id).exec();
+}
+
 
  
 
-  findAll() {
+  /*findAll() {
     return `This action returns all users`;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
-  }
+  
 
   update(id: number) {
     return `This action updates a #${id} user`;
@@ -31,4 +33,5 @@ export class UsersService {
   remove(id: number) {
     return `This action removes a #${id} user`;
   }
+    */
 }
